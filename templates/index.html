@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Student Marks Predictor</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <h1>Marks Predictor</h1>
+            <p>Predict student performance based on study hours using Machine Learning</p>
+        </header>
+        
+        <main>
+            <div class="glass-card prediction-form">
+                <form action="/" method="POST" id="predictForm">
+                    <div class="input-group">
+                        <label for="hours">
+                            <i class="fa-regular fa-clock"></i> Study Hours (per day)
+                        </label>
+                        <input type="number" id="hours" name="hours" step="0.1" min="0" max="24" required placeholder="e.g. 4.5">
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">
+                        <span>Predict Marks</span>
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </button>
+                </form>
+            </div>
+            
+            {% if prediction is not none %}
+            <div class="glass-card result-card animate-in">
+                <h2>Prediction Result</h2>
+                <div class="score-display">
+                    {% if "Error" in prediction|string %}
+                        <div class="error-msg">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <p>{{ prediction }}</p>
+                        </div>
+                    {% else %}
+                        <div class="score-circle">
+                            <span class="score-value">{{ prediction }}</span>
+                            <span class="score-unit">%</span>
+                        </div>
+                        <p class="score-text">Expected marks based on your study habits</p>
+                        
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: {{ prediction }}%;"></div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+        </main>
+        
+        <footer>
+            <p>Powered by Scikit-Learn & Flask</p>
+        </footer>
+    </div>
+</body>
+</html>
